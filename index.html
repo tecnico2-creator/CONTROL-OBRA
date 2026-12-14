@@ -4598,7 +4598,9 @@ function truncarAncho(doc, texto, maxAncho){
 // sin margen lateral (llegan borde a borde de la hoja) y con margen superior/inferior simétrico de
 // ~13.5mm — mismas medidas exactas que la plantilla de Ramon (454230X45E, Suministros Bonaldi),
 // para que coincidan con los folios ya precortados que va a comprar.
-const ETIQUETA_MARGEN_X = 0, ETIQUETA_MARGEN_Y = 13.4995;
+// +4mm arriba (14/12/2026): la impresora cortaba la parte superior de algunos QR, así que todo
+// el contenido baja 4mm (margen superior 17.5mm, inferior 9.5mm; nada se sale de la hoja).
+const ETIQUETA_MARGEN_X = 0, ETIQUETA_MARGEN_Y = 13.4995 + 4;
 const ETIQUETA_ANCHO = 42, ETIQUETA_ALTO = 30, ETIQUETA_FILAS = 9, ETIQUETA_COLS = 5;
 
 async function generarPdfQr(obraId, obraData, ventanas){
